@@ -1,0 +1,27 @@
+{
+  "name": "logpilot-ai",
+  "version": "1.0.6",
+  "description": "LogPilot: Instantly watch, analyze, and explain your Node.js app errors with AI. Real-time log monitoring, LLM-powered insights, and a dashboard—zero code changes required.",
+  "main": "index.js",
+  "bin": {
+    "logpilot": "bin/logpilot.js"
+  },
+  "dependencies": {
+    "@aws-sdk/client-bedrock-runtime": "^3.857.0",
+    "dotenv": "^17.2.1",
+    "express": "^4.18.2",
+    "node-fetch": "^2.6.7",
+    "nodemailer": "^6.9.11",
+    "tail": "^2.2.6",
+    "yargs": "^17.7.2"
+  },
+  "author": "Charan Erla & Pankaj Kandpal",
+  "contributors": [
+    "Charan Erla <charanerla99@gmail.com>",
+    "Pankaj Kandpal <pankajkandpal5602@gmail.com>"
+  ],
+  "license": "ISC",
+  "exports": {
+    "./api": "./src/api.js"
+  }
+}
