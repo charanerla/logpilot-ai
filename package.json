@@ -1,10 +1,11 @@
 {
   "name": "logpilot-ai",
-  "version": "1.0.6",
+  "version": "1.0.32",
   "description": "LogPilot: Instantly watch, analyze, and explain your Node.js app errors with AI. Real-time log monitoring, LLM-powered insights, and a dashboard—zero code changes required.",
   "main": "index.js",
   "bin": {
-    "logpilot": "bin/logpilot.js"
+    "logpilot-ai": "bin/logpilot.js",
+    "logpilot-ai-setup": "bin/logpilot-ai-setup.js"
   },
   "dependencies": {
     "@aws-sdk/client-bedrock-runtime": "^3.857.0",
@@ -12,6 +13,7 @@
     "express": "^4.18.2",
     "node-fetch": "^2.6.7",
     "nodemailer": "^6.9.11",
+    "openai": "^5.11.0",
     "tail": "^2.2.6",
     "yargs": "^17.7.2"
   },
@@ -23,5 +25,8 @@
   "license": "ISC",
   "exports": {
     "./api": "./src/api.js"
+  },
+  "scripts": {
+    "select-ai": "node scripts/ai-provider-setup.js"
   }
 }

@@ -1,7 +1,7 @@
 
 # logpilot-ai
 
-logpilot-ai is an intuitive Node.js tool that watches your application logs, detects errors in real time, and generates insightful, human-readable explanations using LLMs (Claude via AWS Bedrock). It also provides a dashboard and alerting system for seamless monitoring.
+logpilot-ai is an intuitive Node.js tool that watches your application logs, detects errors in real time, and generates insightful, human-readable explanations using LLMs (Claude via AWS Bedrock or OpenAI). It also provides a dashboard and alerting system for seamless monitoring.
 
 ## Features
 - Real-time log watching and error detection
@@ -22,11 +22,19 @@ npm install logpilot-ai
 
 1. **Add a `.env` file to your project root:**
 
+
 ```
+
+# For Bedrock (default)
 AWS_ACCESS_KEY_ID=your-access-key
 AWS_SECRET_ACCESS_KEY=your-secret-key
 AWS_REGION=your-aws-region # e.g., ap-south-1
 BEDROCK_MODEL_ID=your-bedrock-model-id # e.g., apac.anthropic.claude-3-5-sonnet-20240620-v1:0
+
+# For OpenAI
+# OPENAI_API_KEY=your-openai-api-key
+# OPENAI_MODEL=gpt-4o # or gpt-3.5-turbo, etc.
+
 INCIDENTS_MAX_MB=5 # (optional, default 5MB)
 DELETE_INCIDENTS_ON_EXIT=true # (optional, default is not set; set to true to auto-delete incidents.json on exit)
 ```
@@ -58,13 +66,37 @@ All configuration is via environment variables in your `.env` file:
 
 | Variable                | Description                                 |
 |-------------------------|---------------------------------------------|
-| AWS_ACCESS_KEY_ID       | Your AWS access key                         |
-| AWS_SECRET_ACCESS_KEY   | Your AWS secret key                         |
-| AWS_REGION              | AWS region (e.g., ap-south-1)               |
-| BEDROCK_MODEL_ID        | Bedrock Claude model ID                     |
+| AWS_ACCESS_KEY_ID       | Your AWS access key (Bedrock only)          |
+| AWS_SECRET_ACCESS_KEY   | Your AWS secret key (Bedrock only)          |
+| AWS_REGION              | AWS region (Bedrock only)                   |
+| BEDROCK_MODEL_ID        | Bedrock Claude model ID (Bedrock only)      |
+| OPENAI_API_KEY          | OpenAI API key (OpenAI only)                |
+| OPENAI_MODEL            | OpenAI model name (OpenAI only)             |
 | INCIDENTS_MAX_MB        | Max incidents file size in MB (default: 5)  |
 | DASHBOARD_PORT          | Dashboard port (default: 3001)              |
 | DELETE_INCIDENTS_ON_EXIT| If true, incidents.json is deleted when you stop logpilot-ai |
+## AI Provider Selection and Installation
+
+
+
+After installing, run the following command to select your AI provider (AWS Bedrock or OpenAI):
+
+```
+npx logpilot-ai-setup
+```
+
+> **Note:** Both AI provider dependencies (`openai` and `@aws-sdk/client-bedrock-runtime`) are installed with logpilot-ai, but only the one you select will be used at runtime. You do not need to install them manually or worry about extra dependencies in your own project.
+
+
+
+### Switching AI Providers
+
+You can switch your AI provider at any time by running:
+
+```
+npx logpilot-ai-setup
+```
+Follow the prompt and then update your `.env` file with the credentials for your new provider.
 
 
 ## Dashboard
@@ -123,4 +155,4 @@ For more details, see the source code or open an issue.
 
 ## Keywords
 
-log monitoring, error analysis, AI, LLM, Claude, Bedrock, dashboard, Node.js, logpilot-ai, observability, incident response, developer tools
+log monitoring, error analysis, AI, LLM, Claude, Bedrock, OpenAI, dashboard, Node.js, logpilot-ai, observability, incident response, developer tools
